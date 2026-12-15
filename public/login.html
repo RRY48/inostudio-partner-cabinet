@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — Партнёрский кабинет для вендора ПО</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    background: radial-gradient(1200px 600px at 20% 0%, #123a6b 0%, #0b1f3a 45%, #081627 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 20px;
+    padding: 30px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .mark {
+    width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 18px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .4);
+  }
+  .brand-name { font-weight: 700; font-size: 18px; }
+  h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.01em; }
+  .sub { margin: 0 0 22px; color: #5b6b82; font-size: 14px; line-height: 1.5; }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+  input {
+    width: 100%; padding: 12px 13px; border: 1px solid #d5deea; border-radius: 10px;
+    font-family: inherit; font-size: 15px; background: #f8fafc; color: #0f172a;
+  }
+  input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .16); background: #fff; }
+  button {
+    width: 100%; margin-top: 6px; padding: 13px 18px; border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-size: 15px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 12px 26px rgba(37, 99, 235, .35);
+  }
+  button:hover { box-shadow: 0 16px 32px rgba(37, 99, 235, .45); }
+  .error {
+    display: none; margin: 0 0 16px; padding: 11px 13px; border-radius: 10px;
+    background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13.5px;
+  }
+  .error.show { display: block; }
+  .hint { margin: 16px 0 0; color: #94a3b8; font-size: 12.5px; text-align: center; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">И</span>
+      <span class="brand-name">Иностудио</span>
+    </div>
+    <h1>Вход в кабинет</h1>
+    <p class="sub">Партнёрский кабинет для вендора ПО. Доступ предоставляется по логину и паролю.</p>
+    <div class="error" id="error" role="alert">Неверный логин или пароль. Попробуйте ещё раз.</div>
+    <form method="post" action="/login">
+      <div class="field">
+        <label for="username">Логин</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit">Войти</button>
+    </form>
+    <p class="hint">Сессия действует 8 часов. Выйти можно из подвала страницы.</p>
+  </main>
+  <script>
+    if (/[?&]error=1(&|$)/.test(window.location.search)) {
+      document.getElementById("error").classList.add("show");
+    }
+  </script>
+</body>
+</html>

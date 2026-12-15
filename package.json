@@ -1,0 +1,13 @@
+{
+  "name": "inostudio-partner-cabinet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Лендинг «Партнёрский кабинет для вендора ПО» (Иностудио) с авторизацией по логину и паролю",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
